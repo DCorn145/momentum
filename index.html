@@ -66,7 +66,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-of
 .acts{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:20px}.btn.off{opacity:.4;pointer-events:none}
 .felt{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}.felt span{background:var(--sf2);border-radius:999px;padding:5px 11px;font-size:13px;font-weight:600}.felt b{color:var(--red)}
 .wsug{display:block;margin-top:3px;font-size:12px;color:var(--mu)}.wsug b{color:var(--tx)}
-.exr input.w{width:78px}
+.exr input.w{width:78px}.wsets{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr));gap:6px 8px;align-items:end;margin:6px 0 2px}.wsets label{display:flex;flex-direction:column;font-size:12px;gap:2px;margin:0}.wsets input.w{width:100%;min-width:0;min-height:44px}
 .pt{border-collapse:collapse;margin:8px 0;font-size:14px}.pt th,.pt td{padding:4px 18px 4px 0;border-bottom:1px solid var(--ln);text-align:left}
 details{margin-top:12px}summary{cursor:pointer;font-weight:700}
 .hb{padding:9px 16px;font-size:14px}
@@ -273,10 +273,10 @@ Overhead Barbell Squat | bb | shoulder,back,knee,hip,ankle | r | Bar locked out 
 
 # cond | cond | Conditioning | list
 1.5 Mile Walk (Low Impact) | bw |  | x | Walk 1.5 miles at a brisk pace where you can still talk. | 25-35 |  | 1 | A
-5-10-5 | bw | knee,ankle,hip | s | Start in middle, 5 yards left, 10 yards right, 5 yards left, switch. | 5-10 |  | 1 | A
+Step Jacks (Low Impact) | bw | shoulder | s | Step out one side at a time while the arms sweep overhead. | 30-60 |  | 1 | A
 Jumping Jacks | bw | ankle | s | Light and rhythmic. Land softly. | 30-60 |  | 4i | A
 Seal Jacks | bw | shoulder | s | Arms swing wide and clap in front while the feet jump in and out. | 30-60 |  | 4 | A
-2 Mile Walk/Run | bw | knee,ankle,hip | x | Mix walking and easy jogging for 2.5 miles. | 30-45 |  | 5 | B
+2.5 Mile Walk/Run | bw | knee,ankle,hip | x | Mix walking and easy jogging for 2.5 miles. | 30-45 |  | 5 | B
 Twist Hops | bw | ankle,knee,hip | s | Small hops side to side, turning the feet and hips together while the shoulders stay square. | 20-45 |  | 5i | B
 Body Waves | bw |  | s | Roll the body in a wave from the knees through the hips and chest, with smooth breathing. | 30-60 |  | 2 | A
 High Knees | bw | knee,hip,ankle | s | Drive the knees up, pump the arms, stay light on your feet. | 20-45 |  | 5 | A
@@ -291,10 +291,10 @@ Shadow Boxing | bw | shoulder | s | Stay light on your feet and snap the punches
 Jump Rope (or Pretend Rope) | bw | ankle,knee | s | Small hops. Let the wrists turn the rope. | 30-60 |  | 6i | A
 Hill Sprints | bw | knee,ankle,hip | rd | Sprint uphill hard for 10 to 15 seconds, then walk back down to recover. | 4-8 |  | 10i | C
 Burpees | bw | wrist,shoulder,back,knee,ankle | s | Hands down, step or jump back, stand up. Keep your breathing steady. | 20-40 |  | 8i | B
-100-Yard Shuttle | bw | knee,ankle,hip | rd | Run 25 yards out and back, touching the line each time. Rest between rounds. | 4-8 |  | 6i | B
+100-Yard Shuttle | bw | knee,ankle,hip | rd | Run 25 yards out and back, touching the line each time. Rest between sets. | 4-8 |  | 6i | B
 40-Yard Sprint Intervals | bw | knee,ankle,hip | rd | Sprint 40 yards fast but smooth, then walk back to recover. | 4-8 |  | 9i | B
 1 Mile Run | bw | knee,ankle,hip | x | Run one mile at a steady pace you can hold. | 10-15 |  | 6i | B
-300-Yard Shuttle | bw | knee,ankle,hip | rd | Run 25 yards out and back 6 times without stopping. Rest 2 minutes between rounds. | 2-5 |  | 8i | C
+300-Yard Shuttle | bw | knee,ankle,hip | rd | Run 25 yards out and back 6 times without stopping. Rest 2 minutes between sets. | 2-5 |  | 8i | C
 5K Run | bw | knee,ankle,hip | x | Run 5 kilometers at a steady pace. | 25-40 |  | 9i | C
 10K Run | bw | knee,ankle,hip | x | Run 10 kilometers at a steady pace. | 50-80 |  | 10i | C
 
@@ -404,7 +404,7 @@ const FTQ=[
 const siOf=n=>{const q=S.prog&&S.prog[n];if(q&&q.si!=null)return q.si>0?q.si|0:0;const e=ex(n),L=e&&e.lad&&LADS.find(x=>x.id===e.lad);if(!L||!e.l||!SCH[e.l])return 0;const i=L.steps.findIndex(x=>x.name===n);let m=0;for(let j=Math.max(0,i-3);j<=Math.min(L.steps.length-1,i+3);j++){const o=L.steps[j];if(j!==i&&o.l===e.l&&S.prog[o.name]&&S.prog[o.name].si>m)m=S.prog[o.name].si}return Math.min(m,SCH[e.l].length-1)};
 const HINT={sleep:["Barely slept","Short or broken","Okay","Rested","Fully recharged"],energy:["Wiped out","Low","Steady","Ready to work","Peak"],stress:["Calm","Light","Moderate","High","Overwhelmed"]};const HINT_T=(k,v)=>HINT[k][Math.ceil(v/2)-1];
 const REG={push:"Try a steeper wall angle, pause 3 seconds at the top, and stop 2 reps short.",pull:"Use lighter band tension or no weight, and pause 2 seconds at the squeeze.",vpull:"Lower slowly from a chair-assisted start, or hang with your feet supported.",hip:"Keep both feet down, shorten the range, and hold the top for 2 seconds.",squat:"Sit to a higher box, hold a counter for balance, and use half the range.",core:"Use shorter holds with more rest, or switch to Dead Bug."};
-const ex=n=>EX.find(e=>e.name===n),UL={r:"reps",rs:"reps each side",s:"sec",ss:"sec each side",m:"slow reps",rd:"rounds",x:"min"};
+const ex=n=>EX.find(e=>e.name===n),UL={r:"reps",rs:"reps each side",s:"sec",ss:"sec each side",m:"slow reps",rd:"sets",x:"min"};
 const VIDEOS=`
 // ======================  EXERCISE VIDEOS  ======================
 // One line per exercise:    Exercise Name | video link
@@ -473,10 +473,14 @@ function weightsCard(){const u=isKg()?"kg":"lb",W=S.wt||{};
  <p class="muted">Reps in between (like 8 or 11) use a straight line between the two nearest numbers. Sets over 20 reps are not used for estimating. The estimate is rougher at high reps and for skill lifts.</p>
  <p class="muted">Enter the weight of ONE dumbbell or kettlebell. For a barbell or hex bar, enter the total weight including the bar. If a suggestion feels too light or too heavy, log what you actually used and the next suggestion adjusts. Warm up first, and use a spotter or safety arms for barbell presses.</p></details></section>`}
 const eqOK=(e,c)=>{const A=new Set(["bw",...c.equip]);return e.eq.some(g=>g.every(x=>A.has(x)))};
-const painOK=(e,c)=>!e.jt.some(j=>c.pain.includes(j));
+/* MT: the areas each mobility drill helps. A drill that touches a painful joint is allowed when it is one it helps. */
+const MT={"90/90 Breathing":["back"],"Cat-Cow Flow":["back","neck"],"Child’s Pose Lateral Reach":["back","shoulder"],"Prone Press-Up (Sphinx)":["back"],"Thoracic Extension Over Bench":["back","shoulder","neck"],"Quadruped T-Spine Rotation":["back","shoulder"],"Open Book Rotation":["back","shoulder","neck"],"Thread the Needle":["shoulder","neck","back"],"Doorway Pec Stretch":["shoulder","neck"],"Wall Slide":["shoulder","neck"],"Scapular CARs":["shoulder","neck"],"Chin Tuck Reset":["neck"],"Over Under Stretch":["shoulder"],"Upper Trap Stretch":["neck","shoulder"],"Wrist Flexor and Extensor Stretch":["wrist"],"Half-Kneeling Hip Flexor Stretch":["hip","back","knee"],"Bretzel Stretch":["hip","back"],"90/90 Hip Switch":["hip","knee"],"Hip CARs":["hip","knee"],"Supine Figure-4 Stretch":["hip","back"],"Quadruped Fire Hydrant":["hip"],"Wall Calf Stretch":["ankle","knee"],"Wall Ankle Rocking":["ankle","knee"],"Deep Squat Hold":["ankle","hip","knee"],"World’s Greatest Stretch":["hip","back","ankle"],"Superband Lat Stretch":["shoulder","back"],"Superband Hip Flexor Traction":["hip","back"],"Inchworms":["back","ankle"],"T-Spine Wall Rotations":["back","shoulder","neck"],"Alternating Pigeon Stretch":["hip","back"]};
+const painOK=(e,c)=>e.pat==="mob"?e.jt.every(j=>!c.pain.includes(j)||(MT[e.name]||[]).includes(j)):!e.jt.some(j=>c.pain.includes(j));
 const availOf=(l,c)=>l.steps.filter(e=>eqOK(e,c)&&painOK(e,c));
 const tierOf=(l,e)=>{const n=l.steps.length,p=l.steps.indexOf(e);return["Easy","Medium","Hard","Elite"][Math.min(3,Math.floor((n>1?p/(n-1):0)*4))]};
 const stepNear=(l,e,c,dir)=>{const av=availOf(l,c),i=l.steps.indexOf(e);return dir>0?av.find(x=>l.steps.indexOf(x)>i):[...av].reverse().find(x=>l.steps.indexOf(x)<i)};
+/* level changes ignore today's pain filter so a flare-up never drops or skips a level; if the neighbour would hurt today, the change waits */
+const stepP=(l,e,c,dir)=>{const n=stepNear(l,e,{...c,pain:[]},dir);return n?(painOK(n,c)?{n}:{hold:1}):{}};
 const PAIN=[["neck","Neck"],["shoulder","Shoulder"],["back","Back"],["hip","Hip"],["knee","Knee"],["ankle","Ankle / foot"],["wrist","Wrist / elbow"]];
 const EQ=[["db","Dumbbells"],["band","Band"],["kb","Kettlebell"],["bench","Bench or box"],["bb","Barbell"],["hex","Hex bar"],["cable","Cable column"],["bar","Pull-up bar or rig"],["med","Medicine ball"]],TIMES=[15,30,45,60];
 const fresh=()=>({days:{},prog:{},lad:{},wt:{},owner:null,set:{equip:[],time:30,level:"beg",units:"lb"}});
@@ -504,7 +508,10 @@ function clean(x){try{if(!x||typeof x!=="object"||Array.isArray(x)||!x.days||typ
  if(o.owner!=null&&typeof o.owner!=="string")o.owner=null;if(typeof o.health==="string")o.health=o.health.slice(0,40);else delete o.health;{const g=o.pg;if(g&&typeof g==="object"&&!Array.isArray(g)&&PROGS.some(q=>q.id===g.id)&&DKEY.test(String(g.start)))o.pg={id:g.id,start:g.start};else delete o.pg}if(!(typeof o.pstart==="string"&&DKEY.test(o.pstart)))delete o.pstart;{const hb=o.hb;if(Array.isArray(hb)){o.hb=hb.filter(x=>x&&typeof x==='object'&&typeof x.k==='string'&&DKEY.test(x.k)&&x.hrv>=5&&x.hrv<=300&&x.rhr>=30&&x.rhr<=130).map(x=>({k:x.k,hrv:+x.hrv,rhr:+x.rhr})).slice(-30)}else delete o.hb}
  {const st=o.start;if(st&&typeof st==="object"&&!Array.isArray(st)){const r={};for(const id of LIDS)if(Number.isFinite(st[id]))r[id]=Math.max(0,Math.min(.9,st[id]));o.start=r}else delete o.start}
  {if(!(typeof o.rv==="string"&&DKEY.test(o.rv)))delete o.rv;if(!(typeof o.ft==="string"&&DKEY.test(o.ft)))delete o.ft;const lv=o.lv;if(lv&&typeof lv==="object"&&!Array.isArray(lv)){const r={};for(const id of LIDS)if(typeof lv[id]==="string"&&DKEY.test(lv[id]))r[id]=lv[id];o.lv=r}else delete o.lv}
- {const c=o.consent;if(c&&typeof c==="object"&&!Array.isArray(c)&&typeof c.terms==="string")o.consent={terms:c.terms.slice(0,40),ver:String(c.ver||"").slice(0,20),updates:c.updates===true};else delete o.consent}return o}catch(e){return null}}
+ {const c=o.consent;if(c&&typeof c==="object"&&!Array.isArray(c)&&typeof c.terms==="string")o.consent={terms:c.terms.slice(0,40),ver:String(c.ver||"").slice(0,20),updates:c.updates===true};else delete o.consent}
+ {const pr=o.prog;for(const n of Object.keys(pr)){const q=pr[n];if(!q||typeof q!=="object"||Array.isArray(q)){delete pr[n];continue}const r={};if(q.si!=null){const v=+q.si;if(Number.isFinite(v))r.si=Math.max(0,Math.min(9,Math.floor(v)))}if(q.t!=null){const v=+q.t;if(Number.isFinite(v)&&v>=0&&v<=900)r.t=v}if(q.h!=null){const v=+q.h;if(Number.isFinite(v))r.h=Math.max(0,Math.min(99,Math.floor(v)))}if(typeof q.d==="string"&&DKEY.test(q.d))r.d=q.d;if(q.t!=null&&r.t===undefined&&q.si==null&&q.h==null){delete pr[n];continue}pr[n]=r}
+  const ln=o.lad;for(const id of Object.keys(ln))if(typeof ln[id]!=="string")delete ln[id];
+  const dn=o.dn;if(dn&&typeof dn==="object"&&!Array.isArray(dn)){const r={};for(const id of LIDS)if(typeof dn[id]==="string"&&DKEY.test(dn[id]))r[id]=dn[id];o.dn=r}else delete o.dn}return o}catch(e){return null}}
 function trimS(){let js=JSON.stringify(S);if(js.length<=900000)return;const ks=Object.keys(S.days).sort();while(ks.length>30&&js.length>900000){delete S.days[ks.shift()];js=JSON.stringify(S)}}
 function load(){try{const s=clean(JSON.parse(localStorage.getItem(KEY)));return s?{...fresh(),...s}:fresh()}catch(e){return fresh()}}
 /* ---- Supabase settings: paste yours here (see SETUP steps). The anon key is safe to be public. ---- */
@@ -520,7 +527,10 @@ const meta=c=>{const score=readiness(c);return{score,tier:score>=75?"high":score
 const focusOf=k=>["lower","upper","full"][Math.floor(Date.parse(k)/864e5)%3];
 function lastDone(n){let m="";for(const k in S.days){const d=S.days[k];if(d.fin&&d.log&&d.log[n]&&d.log[n].done&&k>m)m=k}return m}
 const lastFin=k=>{let m="";for(const x in S.days){if(x<k&&S.days[x].fin&&x>m)m=x}return m};
-function awayAdj(k){const lf=lastFin(k);if(!lf||S.gap===k)return;const gap=Math.round((Date.parse(k)-Date.parse(lf))/864e5);if(gap<10)return;for(const n in S.prog){const e=ex(n);S.prog[n].t=Math.max(e?e.lo:5,S.prog[n].t-2)}S.gap=k;S.gapDays=gap}
+function awayAdj(k){const lf=lastFin(k);if(!lf||S.gap===k)return;const gap=Math.round((Date.parse(k)-Date.parse(lf))/864e5);if(gap<10)return;const m=gap>=28?2:1;
+ for(const n in S.prog){const q=S.prog[n];if(!q||typeof q!=="object")continue;if(n[0]==="#"){q.h=0;continue}const e=ex(n);if(!e)continue;if(isSch(e)){if(q.si>0)q.si=Math.max(0,(q.si|0)-m)}else if(q.t!=null&&isFinite(q.t))q.t=Math.max(e.lo,q.t-2*m)}
+ if(gap>=60){S.dn=S.dn||{};for(const L of LADS){if(!L.ladder)continue;const cur=S.lad[L.id],e=cur&&ex(cur),i=e?L.steps.indexOf(e):-1;if(i>0){S.lad[L.id]=L.steps[i-1].name;S.dn[L.id]=k}}}
+ S.gap=k;S.gapDays=gap}
 const focusFor=(k,c)=>{const up=c.pain.some(x=>["neck","shoulder","wrist"].includes(x)),lo=c.pain.some(x=>["hip","knee","ankle"].includes(x));return up&&!lo?"lower":lo&&!up?"upper":focusOf(k)};
 function tgt(n,p){const e=ex(n);if(p&&p.t!=null)return p.t;if(isSch(e))return SCH[e.l][Math.min(siOf(n),SCH[e.l].length-1)][1];return(S.prog[n]&&S.prog[n].t)||(e?e.lo:8)}
 /* ===== Intensity pairing rules ===== */
@@ -586,7 +596,7 @@ function buildLegacy(k,c,salt,o){o=o||{};
   if(best<0){plan.forEach((p,i)=>{const e=ex(p.n);if(p.l||p.fin||p.wu||!e||e.pat==="mob"||e.sc<=2)return;if(e.sc>bs){const nm=new Set(plan.map(q=>q.n)),pe=i>0&&ex(plan[i-1].n),ne=plan[i+1]&&ex(plan[i+1].n),alt=pool(e.pat,c,nm,{cap:e.sc-1,noImp:R.noImp,prevImp:false}).filter(x=>!(x.imp&&((pe&&pe.imp)||(ne&&ne.imp))));if(alt.length){bs=e.sc;best=i;nx=alt[0]}}});if(best<0)break}
   plan[best].n=nx.name;plan[best].m=false}
  plan.forEach(p=>{const e=ex(p.n);if(isSch(e))fix(p);else delete p.t;if(p.fin&&e&&e.unit==="rd")p.sets=1;if(p.wu){p.sets=1;delete p.t}});
- /* circuits: group neighbouring main moves so the volume is shared. Everyone in a circuit does the same number of rounds. */
+ /* circuits: group neighbouring main moves so the volume is shared. Everyone in a circuit does the same number of sets. */
  {const ok=p=>{const e=ex(p.n);return e&&!p.fin&&!p.wu&&e.pat!=="mob"&&["r","rs","s","ss"].includes(e.unit)};let i=0,cn=0;
   while(i<plan.length){if(!ok(plan[i])){i++;continue}let j=i;while(j<plan.length&&ok(plan[j]))j++;const run=plan.slice(i,j),n=run.length;
    if(n>=2){const sz=[];let left=n;while(left>0){if(left===4){sz.push(2,2);left=0}else if(left>=3){sz.push(3);left-=3}else{sz.push(left);left=0}}
@@ -614,7 +624,8 @@ const CIRC=[["cA","hip","B"],["cA","pull","B"],["cA","push","B"],["cB","squat","
 function build(k,c,salt,o){o=o||{};if(o.bonus)return buildLegacy(k,c,salt,o);
  const r=rng(k+"|"+salt),{tier}=meta(c),low=tier==="low",TM=o.time||c.time,R=rulesCtx(k,c),PW=perWeek(k),DL=PW.hold?{t:"Heavy",off:0}:dayLoad(k),off=low?Math.min(0,PW.off+DL.off):PW.off+DL.off,rec=new Set(),cp=Math.max(3,R.cap+(PW.cap||0)),used=new Set(o.avoid||[]),plan=[];
  for(let i=1;i<=3;i++){const x=new Date(Date.parse(k)-i*864e5).toISOString().slice(0,10);(S.days[x]?S.days[x].plan||[]:[]).forEach(p=>rec.add(p.n))}
- const mob=(names,ex2)=>{const all=pool("mob",c,used,{cap:3,noImp:true,prevImp:false});let a=all.filter(e=>ex2?!ex2.includes(e.name):names.includes(e.name));if(!a.length)a=all;if(!a.length)return;const e=a.map((e,i)=>({e,k:i+r()*3-(PW.wu.includes(e.name)?3:0)})).sort((x,y)=>x.k-y.k)[0].e;used.add(e.name);plan.push({n:e.name,sets:1,l:null,m:false,g:"mob"})};
+ const P=c.pain||[],cover=new Set(),tr=e=>(MT[e.name]||[]).filter(a=>P.includes(a)),ng=e=>tr(e).filter(a=>!cover.has(a)).length,gain=e=>tr(e).reduce((x,a)=>x+(cover.has(a)?.4:1),0);
+ const mob=(names,ex2)=>{const all=pool("mob",c,used,{cap:3,noImp:true,prevImp:false});let a=all.filter(e=>ex2?!ex2.includes(e.name):names.includes(e.name));if(!a.length)a=all;if(!a.length)return;{const a2=a.filter(e=>ng(e)>0);if(a2.length)a=a2}const e=a.map((e,i)=>({e,k:i+r()*3-(PW.wu.includes(e.name)?3:0)-gain(e)*6})).sort((x,y)=>x.k-y.k)[0].e;tr(e).forEach(a=>cover.add(a));used.add(e.name);plan.push({n:e.name,sets:1,l:null,m:false,g:"mob"})};
  mob(HIPN);mob(TSN);mob(null,HIPN.concat(TSN));
  {const easy=m=>pool("cond",c,used,{cap:m,noImp:R.noImp,prevImp:false}).filter(e=>e.unit==="s"&&e.l==="A");let a=easy(low?3:4);if(!a.length)a=easy(5);if(a.length){const e=a.map(e=>({e,k:e.sc+r()*2})).sort((x,y)=>x.k-y.k)[0].e;used.add(e.name);plan.push({n:e.name,sets:1+(off>=1&&!low?1:0),l:null,m:false,g:"prime"})}
   const Lc=LADS.find(x=>x.id==="core"),ac=Lc?availOf(Lc,c).filter(e=>e.sc<=(low?3:4)&&!used.has(e.name)):[];if(ac.length){const e=ac[Math.floor(r()*Math.min(3,ac.length))];used.add(e.name);plan.push({n:e.name,sets:2+(off>=1&&!low?1:0),l:null,m:false,g:"prime"})}}
@@ -628,8 +639,8 @@ function build(k,c,salt,o){o=o||{};if(o.bonus)return buildLegacy(k,c,salt,o);
  plan.forEach(p=>{const e=ex(p.n);if(p.l&&isSch(e)){const si=Math.max(0,Math.min(SCH[e.l].length-1,siOf(e.name)+off,low?1:9)),q=SCH[e.l][si];p.sets=q[0];p.t=q[1];p.si=si}});
  ["cA","cB"].forEach((g,gi)=>{const it=plan.filter(p=>p.g===g);if(!it.length)return;const sc=it.filter(p=>isSch(ex(p.n)));let n=sc.length?Math.min(...sc.map(p=>p.sets)):2;if(TM<=20)n=Math.max(1,n-1);if(low)n=Math.min(n,2);it.forEach(p=>{p.sets=n;p.c=gi})});
  {const CD=["90/90 Breathing","Child’s Pose Lateral Reach","Supine Figure-4 Stretch","Cat-Cow Flow","Open Book Rotation","Bretzel Stretch","Doorway Pec Stretch","Thread the Needle","Wall Calf Stretch","Upper Trap Stretch","Over Under Stretch"];
-  let cd=pool("mob",c,used,{cap:3,noImp:true,prevImp:false}).filter(e=>CD.includes(e.name));if(cd.length<2)cd=pool("mob",c,used,{cap:3,noImp:true,prevImp:false});
-  for(let i=0;i<2&&cd.length;i++){const e=cd[Math.floor(r()*Math.min(4,cd.length))];used.add(e.name);cd=cd.filter(x=>x!==e);plan.push({n:e.name,sets:1,l:null,m:false,g:"cool"})}}
+  const all=pool("mob",c,used,{cap:3,noImp:true,prevImp:false});
+  for(let i=0;i<2&&all.length;i++){const al=all.filter(e=>ng(e)>0),sc=(al.length?al:all).map(e=>({e,k:(CD.includes(e.name)||gain(e)>0?0:3)+r()*3-gain(e)*6})).sort((x,y)=>x.k-y.k)[0].e;tr(sc).forEach(a=>cover.add(a));used.add(sc.name);all.splice(all.indexOf(sc),1);plan.push({n:sc.name,sets:1,l:null,m:false,g:"cool"})}}
  if(!plan.length)plan.push({n:"90/90 Breathing",sets:1,l:null,m:false});
  return plan}
 function initF(){const p=(S.days[today()]||{}).ck;F={sleep:null,energy:null,stress:null,red:false,...p,pain:[...(p?p.pain:[])],time:p?p.time:S.set.time,equip:[...(p?p.equip:S.set.equip)],level:(p&&p.level)||S.set.level||"beg",units:S.set.units||"lb",step:1}}
@@ -652,12 +663,17 @@ function formV(){if(!F)initF();
  ${hasHist()?"":`<h3>Your training level</h3><p class="muted">Sets your starting point on each movement. After that, the app moves you up on its own.</p><div class="chips">${[["beg","Beginner"],["int","Intermediate"],["adv","Advanced"]].map(([v,l])=>chip("level",v,l,F.level===v)).join("")}</div><p class="muted">Not sure? <button class="lnk" data-a="ft">Take the 2-minute fitness test</button> and the app sets your starting point on each movement.</p>`}
  <label style="display:flex;gap:10px;align-items:flex-start;margin-top:8px"><input type="checkbox" data-a="red" ${F.red?"checked":""}><span>I have sharp or worsening pain, numbness, chest pain or dizziness.</span></label>`+nav(true,true);
  return`<section class="card">${b}</section>`}
-function rowsHTML(wk,wi){const bn=wi!=="",u=isKg()?"kg":"lb",nmn=wk.plan.map(p=>{const e=ex(p.n);return!!e&&e.pat!=="mob"&&!p.wu}),fi=nmn.indexOf(true),la=nmn.lastIndexOf(true),sec=i=>fi<0?"":(i===0&&fi>0?'<p class="sec">Warm-up</p>':i===fi&&fi>0?'<p class="sec">Main work</p>':i===la+1&&la+1<nmn.length?'<p class="sec">Cool-down</p>':"");return wk.plan.map((p,i)=>{const e=ex(p.n),l=wk.log[p.n]||{},t=tgt(p.n,p),cir=p.c!=null&&["r","rs","s","ss"].includes(e.unit),rx=cir?`${t} ${UL[e.unit]}`:e.unit==="m"?`${t} slow reps`:e.unit==="x"?`about ${e.lo}–${e.hi} min at a steady pace`:e.unit==="rd"?`${t} rounds`:`${p.sets} × ${t} ${UL[e.unit]}`,L=p.l&&LADS.find(x=>x.id===p.l),lv=p.fin?`<small class="lv">Conditioning finisher</small>`:L?`<small class="lv">Step ${L.steps.indexOf(e)+1} of ${L.steps.length} · ${tierOf(L,e)}${p.m||bn?"":" · lighter option"}</small>`:"",w=`data-w="${wi}"`;
-  const ws=e.load?(wk.fin?(l.kg?`<small class="wsug">Logged ${fmt(toU(l.kg))} ${u}${l.a?` × ${l.a}`:""}</small>`:""):wtSuggestHTML(e,t)):"";
-  const wInp=e.load&&!wk.fin?`<input class="w" type="number" min="0" max="2000" step="any" inputmode="decimal" placeholder="${u}" title="Weight used" value="${l.kg?fmt(toU(l.kg)):""}" data-a="wt" data-i="${i}" ${w} aria-label="Weight used for ${e.name} in ${u==="kg"?"kilograms":"pounds"}">`:"";
-  const pc=i>0?wk.plan[i-1].c:undefined,ch=cir&&p.c!==pc?`<p class="sec circ">Circuit ${wk.plan.filter(q=>q.c!=null&&q.c<=p.c).map(q=>q.c).filter((v,ii,x)=>x.indexOf(v)===ii).length} · ${p.sets} ${p.sets===1?"round":"rounds"}</p><p class="muted circ">${p.sets===1?"Do one set of each move in order, with little rest between moves.":`Do one set of each move in order, then rest 60 to 90 seconds. Repeat for ${p.sets} rounds.`}</p>`:"";
-  const GL={mob:"Mobility",prime:"Primer",cA:"Circuit A",cB:"Circuit B",cool:"Cool-down"},gh=p.g&&p.g!==(i>0?wk.plan[i-1].g:undefined)?(p.g=="cA"||p.g=="cB"?`<p class="sec circ">${GL[p.g]} · ${p.sets} ${p.sets===1?"round":"rounds"}</p><p class="muted circ">${p.sets===1?"Do one set of each move in order.":`Do one set of each move in order, then rest 60 to 90 seconds. Repeat for ${p.sets} rounds.`}</p>`:`<p class="sec">${GL[p.g]}</p>${p.g==="prime"?`<p class="muted circ">Get the body pumping.</p>`:""}`):"";
-  return(p.g?gh:sec(i)+ch)+`<div class="ex ${l.done?"on":""}"><button class="tick" data-a="tick" data-i="${i}" ${w} aria-pressed="${!!l.done}" aria-label="Mark ${e.name} done" ${wk.fin?"disabled":""}>✓</button><div><strong><button class="nm" data-a="video" data-i="${i}" ${w} aria-label="Watch ${e.name} demo">${e.name} <i aria-hidden="true">▶</i></button></strong><span>${e.cue}</span><em>${rx}</em>${lv}${ws}</div>
+
+const rawKs=(l,n)=>Array.isArray(l.ks)&&l.ks.length?Array.from({length:n},(_,q)=>+l.ks[q]>0?+l.ks[q]:0):Array(n).fill(+l.kg>0?+l.kg:0),setsKg=l=>{if(!Array.isArray(l.ks))return[];let p=0;return l.ks.map(x=>{const v=+x>0?+x:p;p=v;return v})},topKg=l=>{const a=setsKg(l).filter(x=>x>0);return a.length?Math.max(...a):(+l.kg>0?+l.kg:0)};
+function setsTxt(l,u){const a=setsKg(l);if(new Set(a.filter(x=>x>0).map(x=>Math.round(x*100))).size<2)return null;return a.map(x=>x>0?fmt(toU(x)):"–").join(" / ")+" "+u}
+function rowsHTML(wk,wi){const bn=wi!=="",u=isKg()?"kg":"lb",nmn=wk.plan.map(p=>{const e=ex(p.n);return!!e&&e.pat!=="mob"&&!p.wu}),fi=nmn.indexOf(true),la=nmn.lastIndexOf(true),sec=i=>fi<0?"":(i===0&&fi>0?'<p class="sec">Warm-up</p>':i===fi&&fi>0?'<p class="sec">Main work</p>':i===la+1&&la+1<nmn.length?'<p class="sec">Cool-down</p>':"");return wk.plan.map((p,i)=>{const e=ex(p.n),l=wk.log[p.n]||{},t=tgt(p.n,p),cir=p.c!=null&&["r","rs","s","ss"].includes(e.unit),rx=cir?`${t} ${UL[e.unit]}`:e.unit==="m"?`${t} slow reps`:e.unit==="x"?`about ${e.lo}–${e.hi} min at a steady pace`:e.unit==="rd"?`${t} sets`:`${p.sets} × ${t} ${UL[e.unit]}`,L=p.l&&LADS.find(x=>x.id===p.l),lv=p.fin?`<small class="lv">Conditioning finisher</small>`:L?`<small class="lv">Step ${L.steps.indexOf(e)+1} of ${L.steps.length} · ${tierOf(L,e)}${p.m||bn?"":" · lighter option"}</small>`:"",w=`data-w="${wi}"`;
+  const ws=e.load?(wk.fin?(l.kg?`<small class="wsug">Logged ${setsTxt(l,u)||fmt(toU(l.kg))+" "+u}${l.a?` × ${l.a}`:""}</small>`:""):wtSuggestHTML(e,t)):"";
+  const nS=Math.max(1,Math.min(6,p.sets|0)),raw=rawKs(l,nS);
+  const wsB=e.load&&!wk.fin&&nS>1?`<div class="wsets">${Array.from({length:nS},(_,q)=>{const pv=raw.slice(0,q).reverse().find(x=>x>0);return`<label class="muted">Set ${q+1}<input class="w" type="number" min="0" max="2000" step="any" inputmode="decimal" placeholder="${pv?fmt(toU(pv)):u}" value="${raw[q]>0?fmt(toU(raw[q])):""}" data-a="wts" data-i="${i}" data-s="${q}" ${w} aria-label="Weight for set ${q+1} of ${e.name} in ${u==="kg"?"kilograms":"pounds"}"></label>`}).join("")}</div>`:"";
+  const wInp=e.load&&!wk.fin&&nS===1?`<input class="w" type="number" min="0" max="2000" step="any" inputmode="decimal" placeholder="${u}" title="Weight used" value="${l.kg?fmt(toU(l.kg)):""}" data-a="wt" data-i="${i}" ${w} aria-label="Weight used for ${e.name} in ${u==="kg"?"kilograms":"pounds"}">`:"";
+  const pc=i>0?wk.plan[i-1].c:undefined,ch=cir&&p.c!==pc?`<p class="sec circ">Circuit ${wk.plan.filter(q=>q.c!=null&&q.c<=p.c).map(q=>q.c).filter((v,ii,x)=>x.indexOf(v)===ii).length} · ${p.sets} ${p.sets===1?"set":"sets"}</p><p class="muted circ">${p.sets===1?"Do one set of each move in order, with little rest between moves.":`Do one set of each move in order, then rest 60 to 90 seconds. Repeat for ${p.sets} sets.`}</p>`:"";
+  const GL={mob:"Mobility",prime:"Primer",cA:"Circuit A",cB:"Circuit B",cool:"Cool-down"},gh=p.g&&p.g!==(i>0?wk.plan[i-1].g:undefined)?(p.g=="cA"||p.g=="cB"?`<p class="sec circ">${GL[p.g]} · ${p.sets} ${p.sets===1?"set":"sets"}</p><p class="muted circ">${p.sets===1?"Do one set of each move in order.":`Do one set of each move in order, then rest 60 to 90 seconds. Repeat for ${p.sets} sets.`}</p>`:`<p class="sec">${GL[p.g]}</p>${p.g==="prime"?`<p class="muted circ">Get the body pumping.</p>`:""}`):"";
+  return(p.g?gh:sec(i)+ch)+`<div class="ex ${l.done?"on":""}"><button class="tick" data-a="tick" data-i="${i}" ${w} aria-pressed="${!!l.done}" aria-label="Mark ${e.name} done" ${wk.fin?"disabled":""}>✓</button><div><strong><button class="nm" data-a="video" data-i="${i}" ${w} aria-label="Watch ${e.name} demo">${e.name} <i aria-hidden="true">▶</i></button></strong><span>${e.cue}</span><em>${rx}</em>${lv}${ws}${wsB}</div>
   <div class="exr">${wInp}${e.unit==="m"||e.unit==="x"||wk.fin?"":`<input type="number" min="0" max="1800" inputmode="numeric" placeholder="${t}" title="Reps or seconds" value="${l.a||""}" data-a="num" data-i="${i}" ${w} aria-label="Best set for ${e.name}">`}${wk.fin||e.unit==="x"||e.unit==="rd"?"":`<button data-a="timer" data-i="${i}" ${w} aria-label="Timer for ${e.name}">⏱</button>`}${wk.fin?"":`<button data-a="swap" data-i="${i}" ${w} aria-label="Swap ${e.name}">↻</button>`}</div></div>`}).join("")}
 const feelOf=f=>f.feel!=null?f.feel:Math.min(10,Math.max(1,11-f.rpe));
 const PTS_MAIN=10,PTS_BONUS=15,BLAB={lower:"Lower body",upper:"Upper body",full:"Full body",mob:"Mobility & core",cond:"Conditioning"};
@@ -674,7 +690,7 @@ function missionV(d,k){
  const title=pain.length?"Train around it, not through it":{high:"Build with intent",mod:"Quality over quantity",low:"Restore the system"}[tier];
  const fl=tier==="low"?"Recovery":{lower:"Lower body",upper:"Upper body",full:"Full body"}[f];
  const done=d.plan.filter(p=>d.log[p.n]&&d.log[p.n].done).length,pc=Math.round(done/d.plan.length*100);
- const pwk=perWeek(today()),why=`Readiness ${score} (${tier==="mod"?"moderate":tier}). ${d.plan.some(p=>p.g)?`Week ${pwk.n} of ${pwk.of}: ${pwk.t}.${pwk.hold?"":" "+dayLoad(today()).t+" day."} Mobility, a primer, two circuits, then a cool-down. `:`Sets ${sets} per move. Focus: ${fl.toLowerCase()}. `}${pain.length?"Left out anything that loads: "+pain.join(", ")+". ":""}${tier==="low"?"Recovery day: one step easier, targets held. ":""}${S.gap===k?`Welcome back after ${S.gapDays} days away: targets were lowered a little. `:""}Strength moves climb their ladder when you hit the top of the rep range.`;
+ const pwk=perWeek(today()),why=`Readiness ${score} (${tier==="mod"?"moderate":tier}). ${d.plan.some(p=>p.g)?`Week ${pwk.n} of ${pwk.of}: ${pwk.t}.${pwk.hold?"":" "+dayLoad(today()).t+" day."} Mobility, a primer, two circuits, then a cool-down.${(()=>{const P=d.ck.pain||[],cv=P.filter(a=>d.plan.some(p=>(p.g==="mob"||p.g==="cool")&&(MT[p.n]||[]).includes(a))),nm=a=>(PAIN.find(x=>x[0]===a)||[a,a])[1].toLowerCase(),mi=P.filter(a=>!cv.includes(a));return(cv.length?" Your mobility and cool-down work on your "+cv.map(nm).join(", ")+". Stay in a pain-free range.":"")+(mi.length?" No drill fits your "+mi.map(nm).join(", ")+" today. If it persists, check with a clinician.":"")})()} `:`Sets ${sets} per move. Focus: ${fl.toLowerCase()}. `}${pain.length?"Left out anything that loads: "+pain.join(", ")+". ":""}${tier==="low"?"Recovery day: one step easier, targets held. ":""}${S.gap===k?`Welcome back after ${S.gapDays} days away: targets were lowered a little. `:""}Strength moves climb their ladder when you hit the top of the rep range.`;
  const rows=rowsHTML(d,"");
  const foot=d.fin?`<div class="card"><h3>Mission complete</h3><p>You felt ${feelOf(d.fin)}/10 · +${PTS_MAIN} points. Come back tomorrow for a fresh mission, or add a bonus workout below.</p>${d.fin.up.map(u=>`<p class="up">${u.startsWith("Stepped")?"▼":u.startsWith("LEVEL")||u.includes("next target")?"▲":"•"} ${u}</p>`).join("")}</div>`+bonusPanel(d)
  :`<div class="card"><label class="sl"><span>How good do you feel after this workout?<b id="v-rpe">6</b></span><input id="rpe" type="range" min="1" max="10" value="6" data-a="rpe" aria-label="How good you feel, 1 is rough and 10 is great"></label><p class="muted" style="margin:0 0 8px;font-size:13px">1 = rough · 10 = great</p><p id="msg" class="muted"></p><button class="btn" data-a="finish">Finish workout</button> <button class="btn ghost" data-a="regen">New mix</button> <button class="btn ghost" data-a="edit">Edit check-in</button></div>`;
@@ -757,7 +773,7 @@ addEventListener("change",e=>{const t=e.target;if(t.dataset&&t.dataset.a==="remt
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&TM&&TM.run){wake()}});
 /* ===== Day detail ===== */
 function dayHTML(k){const d=S.days[k];if(!d)return"<p class=\"muted\">No data for that day.</p>";const u=isKg()?"kg":"lb";
- const list=wk=>(wk.plan||[]).map(p=>{const e=ex(p.n),l=(wk.log||{})[p.n]||{},b=[];if(l.a)b.push(l.a+" "+(e?UL[e.unit]:"reps"));if(l.kg)b.push(fmt(toU(l.kg))+" "+u);return`<div class="row"><span>${l.done?"✓":"–"} ${esc(p.n)}</span><span>${b.join(" · ")||(l.done?"done":"skipped")}</span></div>`}).join("")||`<p class="muted">No exercises saved.</p>`;
+ const list=wk=>(wk.plan||[]).map(p=>{const e=ex(p.n),l=(wk.log||{})[p.n]||{},b=[];if(l.a)b.push(l.a+" "+(e?UL[e.unit]:"reps"));if(l.kg)b.push(setsTxt(l,u)||fmt(toU(l.kg))+" "+u);return`<div class="row"><span>${l.done?"✓":"–"} ${esc(p.n)}</span><span>${b.join(" · ")||(l.done?"done":"skipped")}</span></div>`}).join("")||`<p class="muted">No exercises saved.</p>`;
  let h="";
  if(d.ck){const m=meta(d.ck);h+=`<p class="muted">Readiness ${m.score} · Sleep ${d.ck.sleep}/10 · Energy ${d.ck.energy}/10 · Stress ${d.ck.stress}/10${(d.ck.pain||[]).length?" · Pain: "+esc(d.ck.pain.join(", ")):""}</p>`}
  if(d.fin)h+=`<p class="muted">You felt ${feelOf(d.fin)}/10 after this workout.</p>`;
@@ -781,7 +797,7 @@ function healthV(){return`<section class="card"><h2>Before you start</h2><p>M☺
 /* ---- export, badges, report, sign-in nudge ---- */
 function dlFile(name,txt,type){const f=new File([txt],name,{type}),u=URL.createObjectURL(f),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000)}
 function exportJSON(){const o=JSON.parse(JSON.stringify(S));delete o.owner;dlFile("mobentum-data-"+today()+".json",JSON.stringify(o,null,1),"application/json")}
-function exportCSV(){const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"',rows=[["date","exercise","completed","reps_or_seconds","weight_kg"]];Object.keys(S.days).sort().forEach(k=>{const d=S.days[k];[d,...(d.bonus||[])].forEach(wk=>(wk.plan||[]).forEach(p=>{const l=(wk.log||{})[p.n]||{};rows.push([k,p.n,l.done?"yes":"no",l.a||"",l.kg||""])}))});dlFile("mobentum-workouts-"+today()+".csv",rows.map(r=>r.map(q).join(",")).join("\r\n"),"text/csv")}
+function exportCSV(){const q=v=>'"'+String(v==null?"":v).replace(/"/g,'""')+'"',rows=[["date","exercise","completed","reps_or_seconds","weight_kg","weight_kg_by_set"]];Object.keys(S.days).sort().forEach(k=>{const d=S.days[k];[d,...(d.bonus||[])].forEach(wk=>(wk.plan||[]).forEach(p=>{const l=(wk.log||{})[p.n]||{};rows.push([k,p.n,l.done?"yes":"no",l.a||"",l.kg||"",setsTxt(l,"")?setsKg(l).map(x=>x||"").join(";"):""])}))});dlFile("mobentum-workouts-"+today()+".csv",rows.map(r=>r.map(q).join(",")).join("\r\n"),"text/csv")}
 function bestStreak(){const ks=Object.keys(S.days).filter(k=>S.days[k].fin).sort();let b=0,n=0,pv=null;ks.forEach(k=>{const d=new Date(k+"T12:00:00");if(pv&&Math.round((d-pv)/864e5)===1)n++;else n=1;b=Math.max(b,n);pv=d});return b}
 function badgeStats(){const pt=points(),days=Object.values(S.days);return{mw:pt.mw,bw:pt.bw,pts:pt.p,best:bestStreak(),lvl:days.some(d=>d.fin&&(d.fin.up||[]).some(x=>/LEVEL UP/.test(x))),peak:days.some(d=>d.fin&&d.ck&&d.ck.sleep>=9&&d.ck.energy>=9&&d.ck.stress<=1),wt:days.some(d=>Object.values(d.log||{}).some(l=>l.kg>0))}}
 const BADGES=[["First mission","Finish your first daily mission",s=>s.mw>=1],["3-day streak","Finish 3 days in a row",s=>s.best>=3],["7-day streak","Finish 7 days in a row",s=>s.best>=7],["14-day streak","Finish 14 days in a row",s=>s.best>=14],["30-day streak","Finish 30 days in a row",s=>s.best>=30],["10 missions","Finish 10 daily missions",s=>s.mw>=10],["25 missions","Finish 25 daily missions",s=>s.mw>=25],["50 missions","Finish 50 daily missions",s=>s.mw>=50],["100 missions","Finish 100 daily missions",s=>s.mw>=100],["Level up","Move up a level on any movement",s=>s.lvl],["Peak day","Finish a mission on a peak-readiness day",s=>s.peak],["Bonus round","Finish a bonus workout",s=>s.bw>=1],["Weight logged","Log the weight you lifted",s=>s.wt],["500 points","Earn 500 points",s=>s.pts>=500]];
@@ -822,21 +838,21 @@ document.querySelectorAll("nav button").forEach(b=>{const on=b.dataset.v===view;
 /* ---- two-week review: consistent, logged training moves every trained movement up one level ---- */
 const RV_DAYS=14,RV_MIN=4;
 function rvWin(k,cur){const ks=Object.keys(S.days).filter(x=>{const d=S.days[x];return d&&d.fin&&d.ck&&!d.ck.red&&dbt(x,k)<RV_DAYS&&dbt(x,k)>=0}).sort();if(cur&&!ks.includes(k))ks.push(k);return ks}
-function rvStats(k,cur){const ks=rvWin(k,cur);let done=0,logged=0;const seen={};
- ks.forEach(x=>{const d=S.days[x];(d.plan||[]).forEach(p=>{const l=(d.log||{})[p.n],e=ex(p.n);if(!l||!l.done||!e||!e.lad)return;done++;if(+l.a>0)logged++;seen[e.lad]=(seen[e.lad]||0)+1})});
- return{n:ks.length,done,logged,ratio:done?logged/done:0,seen}}
+function rvStats(k,cur){const ks=rvWin(k,cur);let done=0,logged=0,hit=0;const seen={};
+ ks.forEach(x=>{const d=S.days[x];(d.plan||[]).forEach(p=>{const l=(d.log||{})[p.n],e=ex(p.n);if(!l||!l.done||!e||!e.lad)return;done++;if(+l.a>0)logged++;if(l.hit)hit++;seen[e.lad]=(seen[e.lad]||0)+1})});
+ return{n:ks.length,done,logged,hit,ratio:done?hit/done:0,lratio:done?logged/done:0,seen}}
 function rvRun(k,d,rpe,up){const first=Object.keys(S.days).filter(x=>S.days[x].fin).sort()[0]||k;if(!S.rv)S.rv=first;if(dbt(S.rv,k)<RV_DAYS)return;
  const st=rvStats(k,true);d.log=d.log||{};
- const ok=st.n>=RV_MIN&&st.ratio>=.5&&rpe<=8;
- if(!ok){up.push(`2-week check: do at least ${RV_MIN} workouts in 2 weeks and log your reps to unlock level-ups. You have ${st.n} so far.`);return}
+ const ok=st.n>=RV_MIN&&st.ratio>=.6&&rpe<=8;
+ if(!ok){up.push(st.n<RV_MIN?`2-week check: do at least ${RV_MIN} workouts in 2 weeks and log your reps to unlock level-ups. You have ${st.n} so far.`:`2-week check: log your reps and hit most of your targets to unlock level-ups. You hit ${st.hit} of ${st.done}.`);return}
  S.lv=S.lv||{};let moved=0;
- LADS.filter(l=>l.ladder).forEach(L=>{const cur=S.lad[L.id],e=cur&&ex(cur);if(!e||(st.seen[L.id]||0)<2)return;if(S.lv[L.id]&&dbt(S.lv[L.id],k)<RV_DAYS)return;
-  const nx=stepNear(L,e,d.ck,1);if(!nx)return;S.lad[L.id]=nx.name;S.lv[L.id]=k;if(!S.prog[nx.name])S.prog[nx.name]=isSch(nx)?{si:0}:{t:nx.lo};moved++;up.push(`2-WEEK LEVEL UP: ${e.name} → ${nx.name}`)});
+ LADS.filter(l=>l.ladder).forEach(L=>{const cur=S.lad[L.id],e=cur&&ex(cur);if(!e||(st.seen[L.id]||0)<2)return;if(S.lv[L.id]&&dbt(S.lv[L.id],k)<RV_DAYS)return;if(S.dn&&S.dn[L.id]&&dbt(S.dn[L.id],k)<RV_DAYS)return;
+  const nx=stepP(L,e,d.ck,1).n;if(!nx)return;S.lad[L.id]=nx.name;S.lv[L.id]=k;if(!S.prog[nx.name])S.prog[nx.name]=isSch(nx)?{si:0}:{t:nx.lo};moved++;up.push(`2-WEEK LEVEL UP: ${e.name} → ${nx.name}`)});
  S.rv=k;up.push(moved?`2-week review passed: ${st.n} workouts, reps logged. ${moved} movement${moved>1?"s":""} moved up.`:`2-week review passed: ${st.n} workouts, reps logged. Everything is already at your level.`)}
 function reviewCard(){const k=today(),first=Object.keys(S.days).filter(x=>S.days[x].fin).sort()[0];
  if(!first)return`<section class="card"><h3>2-week level check</h3><p class="muted">Finish a workout and log your reps. Every 2 weeks of steady training, each movement you train moves up a level.</p></section>`;
  const rv=S.rv||first,left=Math.max(0,RV_DAYS-dbt(rv,k)),st=rvStats(k,false);
- return`<section class="card"><h3>2-week level check</h3><p class="muted">Train at least ${RV_MIN} times in 2 weeks and log your reps. Each movement you trained then moves up a level.</p><div class="row"><span>${left?`Next check in ${left} day${left>1?"s":""}`:"Check runs after your next workout"}</span><span>${st.n} workout${st.n===1?"":"s"} · ${Math.round(st.ratio*100)}% reps logged</span></div></section>`}
+ return`<section class="card"><h3>2-week level check</h3><p class="muted">Train at least ${RV_MIN} times in 2 weeks, log your reps and hit most of your targets. Each movement you trained then moves up a level.</p><div class="row"><span>${left?`Next check in ${left} day${left>1?"s":""}`:"Check runs after your next workout"}</span><span>${st.n} workout${st.n===1?"":"s"} · ${Math.round(st.ratio*100)}% of targets hit</span></div></section>`}
 /* ---- fitness test: sets where each movement starts ---- */
 let FT=null;
 function ftHTML(){const n=Object.keys(FT).length,rs=Object.keys(S.lad||{}).length>0;
@@ -846,11 +862,12 @@ function ftHTML(){const n=Object.keys(FT).length,rs=Object.keys(S.lad||{}).lengt
 function openFT(){closeFT();FT={};const el=document.createElement("div");el.id="ft";el.className="ftov";el.setAttribute("role","dialog");el.setAttribute("aria-modal","true");el.innerHTML=ftHTML();document.body.appendChild(el);document.body.style.overflow="hidden"}
 function closeFT(){const el=document.getElementById("ft");if(el)el.remove();document.body.style.overflow="";FT=null}
 function ftApply(ans){S.start=S.start||{};S.lv=S.lv||{};let any=false;
- FTQ.forEach(q=>{const v=ans[q.k];if(v==null)return;any=true;q.ids.forEach(id=>{S.start[id]=FTF[v];delete S.lad[id];delete S.lv[id]})});
+ FTQ.forEach(q=>{const v=ans[q.k];if(v==null)return;any=true;q.ids.forEach(id=>{S.start[id]=FTF[v];delete S.lad[id];delete S.lv[id];if(S.dn)delete S.dn[id]})});
  if(!any)return false;S.ft=today();const d=S.days[today()];
  if(d&&d.ck&&!d.fin&&!d.ck.red&&!Object.values(d.log||{}).some(l=>l.done)){d.plan=build(today(),d.ck,d.salt||0);d.log={}}
  save();return true}
 function finish(wi){const k=today(),d=S.days[k],bn=wi!==undefined&&wi!=="",wk=bn?d.bonus[+wi]:d,feel=Math.min(10,Math.max(1,+$("#rpe").value||6)),rpe=11-feel,up=[];
+ if(wk.fin)return;
  if(!wk.plan.some(p=>wk.log[p.n]&&wk.log[p.n].done)){$("#msg").textContent="Tick off at least one exercise first.";return}
  const nw=recW(wk,k);if(nw)up.push(`Weights saved for ${nw} exercise${nw>1?"s":""}.`);
  if(bn){up.push(`Bonus workout done: +${PTS_BONUS} bonus points.`);wk.fin={rpe,feel,up,at:Date.now()};popQ=pickQuote(k+"b"+wi+Date.now());save();render();showQ(popQ);return}
@@ -859,6 +876,7 @@ function finish(wi){const k=today(),d=S.days[k],bn=wi!==undefined&&wi!=="",wk=bn
  else d.plan.forEach(p=>{const l=d.log[p.n];if(!l||!l.done)return;const e=ex(p.n);if(!e||e.unit==="m"||e.unit==="x")return;
   const L=p.l&&LADS.find(x=>x.id===p.l),SC=isSch(e),t=tgt(p.n,p),a=+l.a||0,entered=a>0,hit=entered?a>=t:true,st=SC?1:(e.unit==="s"||e.unit==="ss")?5:1,cur=SC?Math.min(siOf(e.name),SCH[e.l].length-1):t,hiV=SC?SCH[e.l].length-1:e.hi,loV=SC?0:e.lo,setP=(n,v)=>{S.prog[n]=isSch(ex(n))?{si:v}:{t:v}},txt=(x,v)=>isSch(x)?schTxt(x.l,v):`${v} ${UL[x.unit]}`;
   if(L&&p.m&&!S.lad[L.id])S.lad[L.id]=e.name;
+  l.hit=entered&&a>=t?1:0;const lvOK=!!(L&&p.m&&S.lad[L.id]&&ex(S.lad[L.id])&&L.steps.indexOf(ex(S.lad[L.id]))===L.steps.indexOf(e)),lastUp=!!(L&&S.lv&&S.lv[L.id]&&dbt(S.lv[L.id],k)<7),lastDn=!!(L&&S.dn&&S.dn[L.id]&&dbt(S.dn[L.id],k)<7);
   if(!heavy)return;
   if(hit&&rpe<=8){
    const pk=p.l?"#"+p.l+(e.l||""):p.n,pr=S.prog[pk]||(S.prog[pk]={}),wait=pr.d&&dbt(pr.d,k)<6;pr.h=(pr.h||0)+1;
@@ -867,11 +885,13 @@ function finish(wi){const k=today(),d=S.days[k],bn=wi!==undefined&&wi!=="",wk=bn
    else if(!entered&&rpe>5){up.push(`${p.n}: top of the range. Log your reps, or rate the workout easier, to unlock the next level.`)}
    else if(L&&p.m&&S.lv&&S.lv[L.id]&&dbt(S.lv[L.id],k)<7){up.push(`${e.name}: ready to level up next week.`)}
     else if(L&&p.m&&pr.h<2){up.push(`${e.name}: top target hit. Hit it once more to level up.`)}
-    else if(L&&p.m){const nx=stepNear(L,e,d.ck,1);if(nx){pr.h=0;pr.d=k;S.lad[L.id]=nx.name;S.lv=S.lv||{};S.lv[L.id]=k;if(!S.prog[nx.name])setP(nx.name,isSch(nx)?0:nx.lo);up.push(`LEVEL UP: ${e.name} → ${nx.name}`)}else{up.push(`${e.name}: top of this ladder. Add load or slow the tempo.`)}}
+    else if(L&&p.m&&lastDn){up.push(`${e.name}: settle in at this level first. The next level-up opens next week.`)}
+    else if(L&&p.m&&!lvOK){up.push(`${e.name}: top target hit on a swapped move. Your level stays the same today.`)}
+    else if(L&&p.m){const sp=stepP(L,e,d.ck,1),nx=sp.n;if(nx){pr.h=0;pr.d=k;S.lad[L.id]=nx.name;S.lv=S.lv||{};S.lv[L.id]=k;if(!S.prog[nx.name])setP(nx.name,isSch(nx)?0:nx.lo);up.push(`LEVEL UP: ${e.name} → ${nx.name}`)}else if(sp.hold){up.push(`${e.name}: top target hit. Your next level waits until that area feels better.`)}else{up.push(`${e.name}: top of this ladder. Add load or slow the tempo.`)}}
    else{up.push(`${e.name}: target maxed. Add load or slow the tempo.`)}
   }else if(entered&&a<t&&(rpe>=9||a<=t*0.6)&&!(PWk.off>0)){
    if(cur>loV){const nt=Math.max(loV,cur-st);setP(p.n,nt);up.push(`${p.n}: you logged ${a} of ${t}. Next target is ${txt(e,nt)}`)}
-   else if(L&&p.m){const pv=stepNear(L,e,d.ck,-1);if(pv){S.lad[L.id]=pv.name;if(!S.prog[pv.name])setP(pv.name,isSch(pv)?Math.max(0,SCH[pv.l].length-2):Math.max(pv.lo,pv.hi-2*st));up.push(`Stepped back: ${e.name} → ${pv.name}`)}else{up.push(`${e.name}: still tough at the easiest step. ${REG[L.id]||"Lower the effort and focus on clean form."}`)}}
+   else if(L&&p.m&&lvOK&&!lastUp&&!lastDn){const sq=stepP(L,e,d.ck,-1),pv=sq.n;if(pv){S.lad[L.id]=pv.name;S.dn=S.dn||{};S.dn[L.id]=k;if(!S.prog[pv.name])setP(pv.name,isSch(pv)?Math.max(0,SCH[pv.l].length-2):Math.max(pv.lo,pv.hi-2*st));up.push(`Stepped back: ${e.name} → ${pv.name}`)}else{up.push(`${e.name}: still tough at the easiest step. ${REG[L.id]||"Lower the effort and focus on clean form."}`)}}
    else{up.push(`${e.name}: still tough at the lowest target. Keep the effort lower and focus on clean form.`)}
   }});
  if(!low&&PWk.hold)up.push("Deload week: targets held, no level changes.");
@@ -934,7 +954,8 @@ document.addEventListener("input",e=>{const t=e.target,a=t.dataset.a;if(!a)retur
  else if(a==="rpe"){$("#v-rpe").textContent=t.value}
  else if(a==="red"){F.red=t.checked}else if(a==="cT"){cT=t.checked}else if(a==="hc"){hcOk=t.checked;const hb=document.getElementById("hcb");if(hb)hb.classList.toggle("off",!hcOk)}else if(a==="cU"){cU=t.checked}
  else if(a==="num"){const d=S.days[today()],wk=t.dataset.w?d.bonus[+t.dataset.w]:d,n=wk.plan[+t.dataset.i].n;wk.log[n]=wk.log[n]||{};wk.log[n].a=+t.value;save()}
- else if(a==="wt"){const d=S.days[today()],wk=t.dataset.w?d.bonus[+t.dataset.w]:d,n=wk.plan[+t.dataset.i].n;wk.log[n]=wk.log[n]||{};const v=parseFloat(t.value);if(v>0)wk.log[n].kg=fromU(Math.min(v,2000));else delete wk.log[n].kg;save()}});
+ else if(a==="wt"){const d=S.days[today()],wk=t.dataset.w?d.bonus[+t.dataset.w]:d,n=wk.plan[+t.dataset.i].n;wk.log[n]=wk.log[n]||{};const v=parseFloat(t.value);if(v>0)wk.log[n].kg=fromU(Math.min(v,2000));else delete wk.log[n].kg;delete wk.log[n].ks;save()}
+ else if(a==="wts"){const d=S.days[today()],wk=t.dataset.w?d.bonus[+t.dataset.w]:d,pi=wk.plan[+t.dataset.i],n=pi.n,nS=Math.max(1,Math.min(6,pi.sets|0)),q=+t.dataset.s;wk.log[n]=wk.log[n]||{};const l=wk.log[n];l.ks=rawKs(l,nS);const v=parseFloat(t.value);l.ks[q]=v>0?fromU(Math.min(v,2000)):0;const top=Math.max(...l.ks);if(top>0)l.kg=top;else{delete l.kg;delete l.ks}save()}});
 function signinV(){const hd=`<section class="card"><h2>Sign in</h2><p class="muted">Sign in with your email from any browser or device. Your workouts, levels, weights and points stay with that email.</p></section>`,bk=`<p><button class="btn ghost" data-a="tab" data-v="today">Back</button></p>`;
  if(!sb)return hd+`<section class="card"><h3>Sign-in unavailable</h3><p class="muted">The sign-in service didn’t load. Check your connection, then close and reopen the app. If you use a content blocker, allow this site.</p></section>`+bk;
  if(!authReady)return hd+`<section class="card"><p class="muted">Checking your sign-in…</p></section>`+bk;
@@ -950,7 +971,7 @@ async function login(){const em=$("#em").value.trim(),m=$("#am");if(!em){m.textC
 async function verify(){const code=($("#otp").value||"").replace(/\s/g,""),m=$("#am");if(!code){m.textContent="Type the code from the email.";return}m.textContent="Checking…";
  for(const type of["email","magiclink","signup"]){const r=await sb.auth.verifyOtp({email:otpEmail,token:code,type});if(!r.error){otpEmail=null;return}}
  m.textContent="That code didn’t work. Check it and try again, or go back and request a new one."}
-function mergeS(a,b){const m={...fresh(),...a,days:{...b.days,...a.days},prog:{...a.prog},lad:{...(b.lad||{}),...(a.lad||{})},wt:mergeWt(a.wt,b.wt)};for(const k in b.days){const x=a.days[k],y=b.days[k];if(x&&y&&((y.fin&&!x.fin)||bonusDone(y).length>bonusDone(x).length))m.days[k]=y}for(const n in(b.prog||{})){if(!m.prog[n]||b.prog[n].t>m.prog[n].t)m.prog[n]=b.prog[n]}for(const id in(b.lad||{})){const L=LADS.find(x=>x.id===id),ai=L?L.steps.findIndex(e=>e.name===(a.lad||{})[id]):-1,bi=L?L.steps.findIndex(e=>e.name===b.lad[id]):-1;if(bi>ai)m.lad[id]=b.lad[id]}if(!(m.bw>0)&&b.bw>0)m.bw=b.bw;if(!m.consent&&b.consent)m.consent=b.consent;if(!m.health&&b.health)m.health=b.health;if(!m.pg&&b.pg)m.pg=b.pg;if(!m.start&&b.start)m.start=b.start;if(b.hb&&b.hb.length){const mp={};[...(b.hb||[]),...(m.hb||[])].forEach(x=>mp[x.k]=x);m.hb=Object.values(mp).sort((x,y)=>x.k<y.k?-1:1).slice(-30)}if(b.pstart&&(!m.pstart||b.pstart<m.pstart))m.pstart=b.pstart;if(b.rv&&(!m.rv||b.rv>m.rv))m.rv=b.rv;if(b.ft&&(!m.ft||b.ft>m.ft))m.ft=b.ft;if(b.lv){m.lv={...(m.lv||{})};for(const id in b.lv)if(!m.lv[id]||b.lv[id]>m.lv[id])m.lv[id]=b.lv[id]}return m}
+function mergeS(a,b){const m={...fresh(),...a,days:{...b.days,...a.days},prog:{...a.prog},lad:{...(b.lad||{}),...(a.lad||{})},wt:mergeWt(a.wt,b.wt)};for(const k in b.days){const x=a.days[k],y=b.days[k];if(x&&y&&((y.fin&&!x.fin)||bonusDone(y).length>bonusDone(x).length))m.days[k]=y}for(const n in(b.prog||{})){if(!m.prog[n]||b.prog[n].t>m.prog[n].t)m.prog[n]=b.prog[n]}for(const id in(b.lad||{})){const L=LADS.find(x=>x.id===id),ai=L?L.steps.findIndex(e=>e.name===(a.lad||{})[id]):-1,bi=L?L.steps.findIndex(e=>e.name===b.lad[id]):-1;if(bi>ai){const da=Math.max(0,...[(a.lv||{})[id],(a.dn||{})[id]].filter(Boolean).map(x=>Date.parse(x))),dd=Math.max(0,...[(b.lv||{})[id],(b.dn||{})[id]].filter(Boolean).map(x=>Date.parse(x)));if(!(da>dd))m.lad[id]=b.lad[id]}else if(bi>=0&&bi<ai){const da=Math.max(0,...[(a.lv||{})[id],(a.dn||{})[id]].filter(Boolean).map(x=>Date.parse(x))),dd=Math.max(0,...[(b.lv||{})[id],(b.dn||{})[id]].filter(Boolean).map(x=>Date.parse(x)));if(dd>da)m.lad[id]=b.lad[id]}}if(!(m.bw>0)&&b.bw>0)m.bw=b.bw;if(!m.consent&&b.consent)m.consent=b.consent;if(!m.health&&b.health)m.health=b.health;if(!m.pg&&b.pg)m.pg=b.pg;if(!m.start&&b.start)m.start=b.start;if(b.hb&&b.hb.length){const mp={};[...(b.hb||[]),...(m.hb||[])].forEach(x=>mp[x.k]=x);m.hb=Object.values(mp).sort((x,y)=>x.k<y.k?-1:1).slice(-30)}if(b.pstart&&(!m.pstart||b.pstart<m.pstart))m.pstart=b.pstart;if(b.rv&&(!m.rv||b.rv>m.rv))m.rv=b.rv;if(b.ft&&(!m.ft||b.ft>m.ft))m.ft=b.ft;if(b.lv){m.lv={...(m.lv||{})};for(const id in b.lv)if(!m.lv[id]||b.lv[id]>m.lv[id])m.lv[id]=b.lv[id]}if(b.dn){m.dn={...(m.dn||{})};for(const id in b.dn)if(!m.dn[id]||b.dn[id]>m.dn[id])m.dn[id]=b.dn[id]}return m}
 async function pull(quiet){if(!sb||!user)return;const uid=user.id,before=quiet?JSON.stringify(S):null;let ok=false;try{
  const r=await sb.from("progress").select("data").eq("user_id",uid).maybeSingle();if(r.error)throw r.error;if(!user||user.id!==uid)return;
  const cloud=clean(r.data&&r.data.data);
