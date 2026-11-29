@@ -446,8 +446,8 @@ function setRM(n,v){const e=ex(n);if(!e||!e.load||isHold(e))return;S.wt=S.wt||{}
 function setBW(v){const kg=fromU(v);if(kg>=20&&kg<=400)S.bw=Math.round(kg*100)/100;else delete S.bw;save()}
 function sugW(cur,t){const k=isKg(),v=toU(cur*pct(t)/100),inc=v<(k?10:25)?(k?1:2.5):(k?2.5:5);return Math.max(inc,Math.round(v/inc)*inc)}
 function wtSuggestHTML(e,t){const u=isKg()?"kg":"lb",i=wtInfo(e.name),L=i.last,hold=e.unit==="s"||e.unit==="ss";
- if(!L){const sr=startRM(e),u2=isKg()?"kg":"lb";if(sr){const w0=sugW(sr/(pct(3)/100),hold?3:t);return`<small class="wsug">Start with about <b>${fmt(w0)} ${u2}</b>${hold?" in each hand":""} (estimate from your body weight). Log what you really use and it adjusts. <button class="lnk" data-a="tab" data-v="prog">Enter your 3RM</button></small>`}
- return`<small class="wsug">${hold?"Log the weight you use.":`First time: pick a weight you can lift for about ${t} reps with good form, then log the weight and reps.`} For a starting weight, <button class="lnk" data-a="tab" data-v="prog">enter your body weight or 3RM</button> on Progress.</small>`}
+ if(!L){const sr=startRM(e),u2=isKg()?"kg":"lb";if(sr){const w0=sugW(sr/(pct(3)/100),hold?3:t);return`<small class="wsug">Start with about <b>${fmt(w0)} ${u2}</b>${hold?" in each hand":""} (estimate from your body weight). Log what you really use and it adjusts.</small>`}
+ return`<small class="wsug">${hold?"Log the weight you use.":`First time: pick a weight you can lift for about ${t} reps with good form, then log the weight and reps.`}</small>`}
  if(hold||!i.cur)return`<small class="wsug">Last: ${fmt(toU(L.kg))} ${u}${hold?` for ${L.r} ${UL[L.u]||"sec"}`:` × ${L.r}`}</small>`;
  return`<small class="wsug">Try <b>${fmt(sugW(i.cur,t))} ${u}</b> · ${L.m?`from your ${fmt(toU(L.kg))} ${u} 3RM`:`last ${fmt(toU(L.kg))} ${u} × ${L.r}`}</small>`}
 function recW(wk,k){S.wt=S.wt||{};let c=0;wk.plan.forEach(p=>{const l=wk.log[p.n];if(!l||!l.done||!(+l.kg>0))return;const e=ex(p.n);if(!e||!e.load)return;
