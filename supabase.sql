@@ -27,3 +27,19 @@ end;
 $$;
 revoke all on function public.delete_my_account() from public, anon;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- ===== Added v43: consent log (run in the Supabase SQL editor) =====
+-- Append-only record of who agreed to what and when. Users can add and read their own rows; nobody can edit or delete them from the app.
+-- Rows are removed automatically if the account is deleted.
+create table if not exists public.consent_log (
+  id bigint generated always as identity primary key,
+  user_id uuid not null references auth.users(id) on delete cascade,
+  event text not null check (event in ('signup','updates_on','updates_off')),
+  policy_ver text not null default '',
+  updates boolean not null default false,
+  created_at timestamptz not null default now()
+);
+alter table public.consent_log enable row level security;
+create policy "read own consent" on public.consent_log for select using ((select auth.uid()) = user_id);
+create policy "insert own consent" on public.consent_log for insert with check ((select auth.uid()) = user_id);
+create index if not exists consent_log_user_idx on public.consent_log(user_id, created_at);
