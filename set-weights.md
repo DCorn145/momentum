@@ -6,5 +6,5 @@
 - Stored per day as `log[name].ks` (kg, one per set). The heaviest set is saved as `log[name].kg`, so next-time suggestions, estimated max and the weight history use the top set.
 - Day history shows "135 / 145 / 155 lb" when the sets differ. The CSV export has a `weight_kg_by_set` column (semicolon separated).
 - Reps are still one box per move.
-- The word "rounds" is now "sets" everywhere in the app (Circuit A · 3 sets).
+- The word "rounds" is now "sets" everywhere in the app (Circuit 2 · 3 sets).
 - The Strength / Conditioning / HIT choice was removed. The program decides the schemes by cycle week.
