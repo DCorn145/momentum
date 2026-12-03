@@ -31,7 +31,7 @@ Open `index.html` on GitHub, press the pencil icon, and search for `EXERCISE LIB
     Name | equipment | joints it loads | unit | coaching cue | rep range (optional) | load (optional) | intensity 1-10 | letter A/B/C
 
 - **Intensity** is the 1-10 score. Add `i` after it (like `7i`) for jumping or landing moves.
-- **Letter** picks the set and rep scheme for strength moves (see `SCH=` in `index.html`). A: 1x20, 2x10, 2x12, 3x10, 3x15. B: 2x8, 3x6, 3x8, 4x5, 4x6. C: 2x3, 3x3, 5x4, 5x5. Core, mobility and cardio can leave the letter blank.
+- **Letter** picks the set and rep scheme for strength moves (see `SCH=` in `index.html`). A: 2x10, 2x12, 2x15, 3x10, 3x15. B: 2x8, 3x6, 3x8, 4x5, 4x6. C: 2x3, 3x3, 5x4, 5x5. Core, mobility and cardio can leave the letter blank.
 - Equipment codes: `bw db band kb bench bb hex bar cable med`. A comma means either one (`db,kb`), a plus means both (`db+bench`).
 - Joints: `neck shoulder back hip knee ankle wrist`. People with pain there are not given the move.
 - Units: `r` reps, `rs` reps each side, `s` seconds, `ss` seconds each side, `m` slow mobility reps, `rd` rounds, `x` one steady effort (the range is minutes).
@@ -44,7 +44,7 @@ Open `index.html` on GitHub, press the pencil icon, and search for `EXERCISE LIB
 
 ### How progression works
 - Each movement group (push, pull, vertical pull, hip, squat, core) is a ladder from easiest to hardest by intensity score. Each ladder remembers the person's current step. New users pick Beginner, Intermediate or Advanced once to set their starting step.
-- The letter on an exercise sets its sets and reps, and only those. A: 1x20, 2x10, 2x12, 3x10, 3x15. B: 2x8, 3x6, 3x8, 4x5, 4x6. C: 2x3, 3x3, 5x4, 5x5. An A exercise is only ever prescribed in the A scheme, and so on. Change them in `SCH=` in `index.html`. Timed holds, core, mobility and cardio use their own rep or second ranges.
+- The letter on an exercise sets its sets and reps, and only those. A: 2x10, 2x12, 2x15, 3x10, 3x15. B: 2x8, 3x6, 3x8, 4x5, 4x6. C: 2x3, 3x3, 5x4, 5x5. An A exercise is only ever prescribed in the A scheme, and so on. Change them in `SCH=` in `index.html`. Timed holds, core, mobility and cardio use their own rep or second ranges.
 - After each workout the person rates how good they feel (1 rough, 10 great). Hit the target and feel 3/10 or better and that exercise moves up one scheme step.
 - At the top of its scheme, with reps logged, the person moves up one step on the ladder and starts that exercise at the first scheme step.
 - Feeling 1-2/10 while missing the target steps the exercise back one scheme step, then down the ladder.
@@ -65,14 +65,14 @@ All rights reserved, see `LICENSE`.
 A native shell can provide `window.MobHealth.read()`; step 1 of the daily check-in then shows "Fill from my watch" (sleep, energy, stress from sleep + HRV + resting HR vs your own baseline). See `docs/health-readiness.md`.
 
 ## Workout layout
-- Every mission: Circuit 1 (3 mobility drills + 1 core move), Circuit 2, Circuit 3, then a cool-down. Conditioning is only in bonus workouts.
+- Every mission: Movement Prep (3 mobility drills + 1 core move), then 2 circuits (15 and 30 min) or 3 circuits (45 and 60 min), then a cool-down. Conditioning is only in bonus workouts.
 - Main moves are grouped into circuits of 2-3. Everyone in a circuit does the same number of rounds, never more sets than that move's A/B/C scheme allows.
 - A bonus workout never repeats a move from the day's workout or from other bonus workouts that day.
 - If a logged set is 60% or less of the target (for example 10 of 20), the next target steps back even when the workout felt okay.
 - Nothing repeats in a day: the mission, bonus workouts and swaps never reuse a move already in another workout that day, and bonus picks avoid next-door steps of the same ladder.
 
 ## Daily structure and periodization
-Every mission is Circuit 1 (3 mobility + 1 core), Circuit 2 (3), Circuit 3 (3), Cool-down (2). A 4-week cycle (Foundation, Build, Push, Deload) runs automatically. See `docs/periodization.md`.
+Every mission is Movement Prep (3 mobility + 1 core), 2 or 3 circuits of 3 moves, Cool-down (2). A 4-week cycle (Foundation, Build, Push, Deload) runs automatically. See `docs/periodization.md`.
 - Weekly rhythm: Heavy, Moderate and Light days inside each week. Pacing rules and move rotation are in `docs/periodization.md`.
 - Pain areas steer the mobility and cool-down drills toward that area (see docs/periodization.md).
 - Progression audit: see docs/progression-checklist.md.

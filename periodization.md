@@ -1,9 +1,9 @@
 # MOBENTUM workout structure and periodization
 
 ## Daily mission template (12 moves, every day)
-1. **Circuit 1** (4): 3 mobility drills + 1 easy core move, one set each. No conditioning in the main workout.
-2. **Circuit 2**: hip hinge (B), horizontal pull (B), push (B).
-3. **Circuit 3**: squat/knee (A), vertical pull (A), core (B).
+1. **Movement Prep** (4): 3 mobility drills + 1 easy core move, one set each. No conditioning in the main workout.
+2. **Circuit 1**: hip hinge (B), horizontal pull (B), push (B).
+3. **Circuit 2**: squat/knee (A), vertical pull (A), core (B).
 4. **Cool-down** (2): calming mobility, chosen from stretches and breathing work.
 
 - Each ladder slot looks for a move with the slot's letter within about 4 steps below / 2 above the user's level. If none exists (for example a beginner and a B slot), it uses the move at the user's level and that move's own letter scheme. An A move is only ever done in A sets and reps.
@@ -50,3 +50,13 @@ A 7-day user gets H H H M M L L every week. A 3 to 4 day user is almost always H
 - A drill that touches a painful joint is allowed only if it is one that helps that joint. Strength and circuit moves still avoid painful joints entirely.
 - The hip slot and t-spine slot keep their category; the "other" slot and the cool-down take whatever covers any pain area still uncovered.
 - The mission text names the areas the mobility work targets, tells the user to stay in a pain-free range, and says when no drill fits an area.
+
+## Workout length (v48)
+Every mission: Movement Prep (3 mobility + 1 core, one set), then circuits, then a 2-move cool-down.
+| Time | Circuits | Sets per circuit |
+|---|---|---|
+| 15 min | 2 | 2, 2 |
+| 30 min | 2 | 3, 2 |
+| 45 min | 3 | 2, 2, 2 |
+| 60 min | 3 | 3, 3, 2 |
+Circuit 3 (45 and 60 min) is hip A, push A, pull A, so each lift's progress still counts once per day. Recovery days (low readiness) stay at 2 circuits of 2 sets.
