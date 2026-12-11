@@ -1,6 +1,6 @@
-# M☺︎BENTUM
+# CONSTO
 
-A free, single-file daily workout app. Each day you do a 30-second check-in (sleep, energy, stress, pain areas, time, equipment) and M☺︎BENTUM builds a fresh mission around it, then tracks your progress over time.
+A free, single-file daily workout app. Each day you do a 30-second check-in (sleep, energy, stress, pain areas, time, equipment) and CONSTO builds a fresh mission around it, then tracks your progress over time.
 
 ## Features
 
@@ -55,7 +55,7 @@ Open `index.html` on GitHub, press the pencil icon, and search for `EXERCISE LIB
 
 ## Disclaimer
 
-M☺︎BENTUM provides educational fitness guidance only. It is not medical advice, diagnosis or treatment. Stop any exercise that causes sharp, worsening or unusual pain, and consult a doctor before starting a new program.
+CONSTO provides educational fitness guidance only. It is not medical advice, diagnosis or treatment. Stop any exercise that causes sharp, worsening or unusual pain, and consult a doctor before starting a new program.
 
 ## License
 
@@ -77,3 +77,8 @@ Every mission is Movement Prep (3 mobility + 1 core), 2 or 3 circuits of 3 moves
 - Pain areas steer the mobility and cool-down drills toward that area (see docs/periodization.md).
 - Progression audit: see docs/progression-checklist.md.
 - Per-set weight logging (docs/set-weights.md).
+
+## Privacy and safety features
+- Health screen, Terms and Privacy agreement, delete account, erase this device, download data, and updates opt-in are all in the app. See `docs/legal-audit-v58.md`.
+- Run all of `supabase.sql` in the Supabase SQL editor, then the audit queries at the end of the file.
+- The page's content security policy allows `*.supabase.co`. If you add a new outside service (analytics, fonts, video), add its address to the `Content-Security-Policy` line in `index.html` or the browser will block it.

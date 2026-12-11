@@ -1,6 +1,8 @@
-# MOBENTUM legal and tax launch status
+# CONSTO legal and tax launch status
 
-Source: MOBENTUM Legal & Tax Briefing deck. Draft for review by your attorney and CPA. Not legal or tax advice.
+> Rebrand note (Dec 10, 2026): the product name changed from MOBENTUM to NO-NEGO to SORTIE and then to CONSTO. Name clearance, the DBA filing and any trademark search now need to be done for CONSTO, not the old name.
+
+Source: CONSTO Legal & Tax Briefing deck. Draft for review by your attorney and CPA. Not legal or tax advice.
 Paid launch deadline: Jan 31, 2027.
 
 ## Done in the app (beta v43)
@@ -22,8 +24,8 @@ Paid launch deadline: Jan 31, 2027.
 |---|---|---|
 | Privacy contact on a business-domain email | You | Policies still use a personal Gmail address. Give me the new address and I will swap it in. |
 | Run `supabase.sql` consent section | You | Paste the "Added v43" block in the Supabase SQL editor. Until then, consent is still saved in the account record, only the log table is missing. |
-| LLC name change to Corny Consulting LLC, DBA MOBENTUM | Lawyer | Name clearance, amendment, DBA filing. Then update the name in privacy, terms and footer (see rename checklist below). |
-| Trademark search and filing for MOBENTUM | Lawyer | Clearance search before spending on branding. |
+| LLC name change to Corny Consulting LLC, DBA CONSTO | Lawyer | Name clearance, amendment, DBA filing. Then update the name in privacy, terms and footer (see rename checklist below). |
+| Trademark search and filing for CONSTO (a short, common-sounding phrase; ask counsel how strong it is and whether similar marks exist in fitness) | Lawyer | Clearance search before spending on branding. |
 | IP assignment, copyright registration | Lawyer | Workout content and app code owned by the LLC. |
 | Public-employee outside-activity review | Lawyer | Ask the state Ethics Commission for an opinion, given your fire captain role. |
 | Liability insurance | Insurance broker | Professional and general liability for a fitness product. |

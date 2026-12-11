@@ -1,4 +1,4 @@
-# MOBENTUM workout structure and periodization
+# CONSTO workout structure and periodization
 
 ## Daily mission template (12 moves, every day)
 1. **Movement Prep** (4): 3 mobility drills + 1 easy core move, one set each. No conditioning in the main workout.
